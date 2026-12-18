@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ziotiki Bot — Manual de uso</title>
+    <title>Ziotiki Bot — User Manual</title>
     <link rel="stylesheet" href="/static/style.css">
     <style>
         /* Prefix banner */
@@ -198,6 +198,12 @@
                                 <td class="perm-cell">Everyone</td>
                             </tr>
                             <tr>
+                                <td class="cmd-cell">/status</td>
+                                <td>Shows bot status, latency, and dashboard link</td>
+                                <td><span class="badge badge-accent">General</span></td>
+                                <td class="perm-cell">Everyone</td>
+                            </tr>
+                            <tr>
                                 <td class="cmd-cell">/help</td>
                                 <td>Shows command list and help center</td>
                                 <td><span class="badge badge-accent">General</span></td>
@@ -238,6 +244,48 @@
                                         style="background:rgba(254,231,92,.15);color:var(--warning);">Trivia</span>
                                 </td>
                                 <td class="perm-cell">Everyone</td>
+                            </tr>
+                            <tr>
+                                <td class="cmd-cell">/trivia_top</td>
+                                <td>Displays the server trivia leaderboard</td>
+                                <td><span class="badge badge-warning"
+                                        style="background:rgba(254,231,92,.15);color:var(--warning);">Trivia</span>
+                                </td>
+                                <td class="perm-cell">Everyone</td>
+                            </tr>
+                            <tr>
+                                <td class="cmd-cell">/trivia_points</td>
+                                <td>Shows trivia points for you or another member</td>
+                                <td><span class="badge badge-warning"
+                                        style="background:rgba(254,231,92,.15);color:var(--warning);">Trivia</span>
+                                </td>
+                                <td class="perm-cell">Everyone</td>
+                            </tr>
+                            <tr>
+                                <td class="cmd-cell">/trivia_difficulties</td>
+                                <td>Lists available difficulties and their point values</td>
+                                <td><span class="badge badge-warning"
+                                        style="background:rgba(254,231,92,.15);color:var(--warning);">Trivia</span>
+                                </td>
+                                <td class="perm-cell">Everyone</td>
+                            </tr>
+                            <tr>
+                                <td class="cmd-cell">/trivia_add</td>
+                                <td>Adds a trivia question to the server</td>
+                                <td><span class="badge badge-danger">Trivia / Admin</span></td>
+                                <td class="perm-cell">Administrator</td>
+                            </tr>
+                            <tr>
+                                <td class="cmd-cell">/trivia_del</td>
+                                <td>Deletes a trivia question by ID</td>
+                                <td><span class="badge badge-danger">Trivia / Admin</span></td>
+                                <td class="perm-cell">Administrator</td>
+                            </tr>
+                            <tr>
+                                <td class="cmd-cell">/trivia_list</td>
+                                <td>Lists the last 10 registered trivia questions</td>
+                                <td><span class="badge badge-danger">Trivia / Admin</span></td>
+                                <td class="perm-cell">Administrator</td>
                             </tr>
                             <tr>
                                 <td class="cmd-cell">/mute</td>
@@ -294,6 +342,24 @@
                             <span class="badge badge-accent">General</span>
                         </div>
                     </div>
+                    <div class="cmd-card">
+                        <div class="cmd-name">/status</div>
+                        <div class="cmd-description">Displays whether the bot is operational, its current latency, and a direct link to the status dashboard.</div>
+                        <div class="cmd-usage">/status</div>
+                        <div class="cmd-meta">
+                            <span class="badge badge-success">✅ No permissions needed</span>
+                            <span class="badge badge-accent">General</span>
+                        </div>
+                    </div>
+                    <div class="cmd-card">
+                        <div class="cmd-name">/help</div>
+                        <div class="cmd-description">Displays an interactive help center listing all available command categories.</div>
+                        <div class="cmd-usage">/help</div>
+                        <div class="cmd-meta">
+                            <span class="badge badge-success">✅ No permissions needed</span>
+                            <span class="badge badge-accent">General</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -341,7 +407,7 @@
 
                 <div class="tip">
                     <span>🌟</span>
-                    <span><strong>Tip:</strong> You can chat naturally. The AI remembers past interactions, so you do not need to repeat context in every message.</span>
+                    <span><strong>Tip:</strong> You can also chat with the AI directly by mentioning <code>@Ziotiki Bot &lt;message&gt;</code> in any channel (300-character limit). The AI remembers past interactions in the server.</span>
                 </div>
             </div>
 
@@ -375,6 +441,62 @@
                         <div class="cmd-meta">
                             <span class="badge badge-success">✅ No permissions needed</span>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ── Trivia ── -->
+            <div class="manual-section">
+                <div class="manual-section-header">
+                    <div class="section-icon yellow" style="background:rgba(254,231,92,.2);">🎯</div>
+                    <div>
+                        <h2>Trivia</h2>
+                        <p>Interactive quiz game with per-server questions and leaderboard</p>
+                    </div>
+                </div>
+
+                <div class="cmd-grid">
+                    <div class="cmd-card">
+                        <div class="cmd-name">/trivia</div>
+                        <div class="cmd-description">Starts a random trivia question in the channel. Players have 30 seconds to type the correct answer in chat.</div>
+                        <div class="cmd-usage">/trivia</div>
+                        <div class="cmd-meta"><span class="badge badge-success">✅ No permissions needed</span></div>
+                    </div>
+                    <div class="cmd-card">
+                        <div class="cmd-name">/trivia_top</div>
+                        <div class="cmd-description">Displays the server's trivia leaderboard ranked by points.</div>
+                        <div class="cmd-usage">/trivia_top</div>
+                        <div class="cmd-meta"><span class="badge badge-success">✅ No permissions needed</span></div>
+                    </div>
+                    <div class="cmd-card">
+                        <div class="cmd-name">/trivia_points</div>
+                        <div class="cmd-description">Shows your trivia points in this server, or another member's score if specified.</div>
+                        <div class="cmd-usage">/trivia_points <span class="param optional">[member]</span></div>
+                        <div class="cmd-meta"><span class="badge badge-success">✅ No permissions needed</span></div>
+                    </div>
+                    <div class="cmd-card">
+                        <div class="cmd-name">/trivia_difficulties</div>
+                        <div class="cmd-description">Shows available difficulty levels and how many points each awards.</div>
+                        <div class="cmd-usage">/trivia_difficulties</div>
+                        <div class="cmd-meta"><span class="badge badge-success">✅ No permissions needed</span></div>
+                    </div>
+                    <div class="cmd-card">
+                        <div class="cmd-name">/trivia_add</div>
+                        <div class="cmd-description">Registers a new trivia question for the server (difficulty: easy, medium, or hard).</div>
+                        <div class="cmd-usage">/trivia_add <span class="param">&lt;difficulty&gt;</span> <span class="param">&lt;question&gt;</span> <span class="param">&lt;answer&gt;</span></div>
+                        <div class="cmd-meta"><span class="badge badge-danger">🔒 Administrator</span></div>
+                    </div>
+                    <div class="cmd-card">
+                        <div class="cmd-name">/trivia_list</div>
+                        <div class="cmd-description">Lists the last 10 trivia questions registered in the server along with their IDs.</div>
+                        <div class="cmd-usage">/trivia_list</div>
+                        <div class="cmd-meta"><span class="badge badge-danger">🔒 Administrator</span></div>
+                    </div>
+                    <div class="cmd-card">
+                        <div class="cmd-name">/trivia_del</div>
+                        <div class="cmd-description">Deletes a registered trivia question from the server using its ID.</div>
+                        <div class="cmd-usage">/trivia_del <span class="param">&lt;question_id&gt;</span></div>
+                        <div class="cmd-meta"><span class="badge badge-danger">🔒 Administrator</span></div>
                     </div>
                 </div>
             </div>
@@ -461,9 +583,9 @@
                 <div class="tip" style="margin-top:1.25rem;">
                     <span>💡</span>
                     <span>
-                        <strong>Ejemplo de setprompt:</strong>
+                        <strong>Example of /setprompt:</strong>
                         <code style="display:block; margin-top:.4rem; color:var(--accent);">
-            =setprompt Eres un asistente divertido que solo habla en español, usa muchos emojis y te llamas "Zio". Siempre terminas tus respuestas con un emoji de robot.
+            /setprompt new_prompt: You are a friendly assistant named Zio who uses emojis and always ends responses with a robot emoji.
           </code>
                     </span>
                 </div>

@@ -8,11 +8,13 @@ class HelpCommand(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
 
+    HIDDEN_COMMANDS = {"update_announce"}
+
     CATEGORIES = {
         "General": {"emoji": "📊", "color": discord.Color.blue(), "description": "General bot commands"},
         "Fun": {"emoji": "🎮", "color": discord.Color.magenta(), "description": "Fun and entertainment commands"},
         "Admin": {"emoji": "🛡️", "color": discord.Color.red(), "description": "Administration and moderation commands"},
-        "IA": {"emoji": "🤖", "color": discord.Color.green(), "description": "Artificial Intelligence and conversations"},
+        "IA": {"emoji": "🤖", "label": "AI", "color": discord.Color.green(), "description": "Artificial Intelligence and conversations"},
         "Trivia": {"emoji": "🎯", "color": discord.Color.gold(), "description": "Trivia question and answer game"},
     }
 
@@ -36,16 +38,20 @@ class HelpCommand(commands.Cog):
             if cog_name in ("CommandsError", "HelpCommand"):
                 continue
 
-            # Para slash commands
-            app_cmds = cog.get_app_commands()
+            # Para slash commands (excluir comandos internos/owner-only)
+            app_cmds = [
+                cmd for cmd in cog.get_app_commands()
+                if cmd.name not in self.HIDDEN_COMMANDS
+            ]
             if not app_cmds:
                 continue
 
             config = self._get_category_config(cog_name)
+            display_name = config.get("label", cog_name)
             commands_preview = ", ".join(f"`/{cmd.name}`" for cmd in app_cmds)
 
             embed.add_field(
-                name=f"{config['emoji']} {cog_name}",
+                name=f"{config['emoji']} {display_name}",
                 value=f"{config['description']}\n{commands_preview}",
                 inline=False,
             )

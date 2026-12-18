@@ -13,7 +13,7 @@ class General(commands.Cog):
     @app_commands.command(name="status", description="Check bot status")
     async def status(self, interaction: discord.Interaction):
         ping = round(self.bot.latency * 1000)
-        dashboard = "https://discord-bot-rh78.onrender.com/status"
+        dashboard = "https://ziotiki-bot.onrender.com/status"
         msg = (
             f"Bot is currently running and operational!\n"
             f"Ping: {ping}ms\n"
