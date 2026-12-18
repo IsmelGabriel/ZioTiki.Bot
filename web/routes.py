@@ -7,7 +7,6 @@ from flask import render_template, jsonify, request, session, redirect, url_for
 
 from config import DASHBOARD_PASSWORD
 from utils.bot_status import bot_status, load_bot_status_json
-from web.services import get_error_logs, get_lasts_prompt_update
 
 logger = logging.getLogger(__name__)
 
@@ -32,25 +31,17 @@ def register_routes(app):
     @app.route("/")
     @login_required
     def home():
-        error_logs = get_error_logs()
-        prompts_update = get_lasts_prompt_update()
         return render_template(
             "home.html",
             bot_status=bot_status,
-            error_logs=error_logs,
-            prompts=prompts_update,
         )
 
     @app.route("/status")
     @login_required
     def status():
-        error_logs = get_error_logs()
-        prompts_update = get_lasts_prompt_update()
         return render_template(
             "status.html",
             bot_status=bot_status,
-            error_logs=error_logs,
-            prompts=prompts_update,
         )
 
     @app.route("/about")
